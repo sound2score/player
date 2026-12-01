@@ -1,6 +1,6 @@
 {
 	"name": "@sound2score/player",
-	"version": "0.2.4",
+	"version": "0.2.5",
 	"description": "Embed sound2score scores on your site and control playback from your page.",
 	"license": "MIT",
 	"type": "module",
@@ -39,9 +39,7 @@
 			"packages/core"
 		],
 		"catalog": {
-			"@standard-schema/spec": "^1.1.0",
-			"@types/bun": "^1.4",
-			"zod": "^4.4.3"
+			"@types/bun": "^1.4"
 		}
 	}
 }

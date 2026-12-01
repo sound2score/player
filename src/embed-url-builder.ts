@@ -16,7 +16,6 @@ export class EmbedUrlBuilder {
 		this.origin = origin.replace(/\/+$/, "");
 	}
 
-	// vet-ignore named-options-last: the public signature of a published package, whose callers a reorder would break.
 	build(scoreId: string, opts: EmbedOptions, userId: string | null): string {
 		const params = this.codec.encode(opts);
 		if (userId !== null && userId !== "") {
