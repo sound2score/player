@@ -16,6 +16,9 @@ npx skills add sound2score/player
 
 ## Quick start
 
+Try a working embed right away with `scoreId: "demo"` (synced video and
+notation, works on any site with no account required):
+
 ```ts
 import { Player } from "@sound2score/player";
 
@@ -24,7 +27,7 @@ if (!container) {
 	throw new Error("No #score element");
 }
 const player = Player.create(container, {
-	scoreId: "abc123",
+	scoreId: "demo",
 	userId: "student-42",
 	options: { start: { speed: 80 } },
 });
@@ -38,9 +41,9 @@ player.events.on("change", (state) => {
 });
 ```
 
-The score's owner has to add your site to the sites in their Embeds settings
-on sound2score first. The score ID is the last part of the score's address,
-`sound2score.com/s/<scoreId>`.
+When ready to embed your own score, replace `"demo"` with your score ID (the
+last segment of `sound2score.com/s/<scoreId>`) and add your site to Embeds
+settings on sound2score.
 
 Already have an iframe pasted from sound2score? Take control of it:
 
