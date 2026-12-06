@@ -1,7 +1,7 @@
 ---
 name: sound2score-player
 description: One-stop guide to embedding sound2score sheet music and synced video on any website with @sound2score/player. Use when prototyping with the built-in demo score, uploading a score and syncing a video in sound2score, configuring allowed embed sites, creating or attaching a Player, passing student userId, handling framework cleanup or SSR URLs, configuring EmbedOptions, sending playback commands, or reacting to ready, change, and unavailable events.
-version: 0.6.0
+version: 0.6.1
 ---
 
 # sound2score Player
