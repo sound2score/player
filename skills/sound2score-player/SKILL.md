@@ -1,7 +1,7 @@
 ---
 name: sound2score-player
 description: One-stop guide to embedding sound2score sheet music and synced video on any website with @sound2score/player. Use when prototyping with the built-in demo score, uploading a score and syncing a video in sound2score, configuring allowed embed sites, creating or attaching a Player, passing student userId, handling framework cleanup or SSR URLs, configuring EmbedOptions, sending playback commands, or reacting to ready, change, and unavailable events.
-version: 0.4.0
+version: 0.5.0
 ---
 
 # sound2score Player
@@ -210,7 +210,7 @@ the score owner's Embeds style.
     `"video"`). Sets how the page first splits between video and score.
 - **`look`** (`Partial<EmbedLook>`):
   - `appearance`: `"auto" | "light" | "dark"`.
-  - `theme`: `"neon" | "volt" | "electric" | "plasma"`.
+  - `theme`: `"neon" | "volt" | "electric" | "plasma" | "laser"`.
   - `accent`: `#rrggbb` hex string or `null`.
   - `background`: `"transparent"`, `#rrggbb` hex string, or `null`.
   - `credit`: `CreditPlacement` (`"header" | "corner" | "hidden"`).

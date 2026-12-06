@@ -2,11 +2,17 @@
 export type Appearance = "auto" | "light" | "dark";
 
 /** The color themes an embed can take. */
-export type Theme = "neon" | "volt" | "electric" | "plasma";
+export type Theme = "neon" | "volt" | "electric" | "plasma" | "laser";
 
 export const APPEARANCES: readonly Appearance[] = ["auto", "light", "dark"];
 
-export const THEMES: readonly Theme[] = ["neon", "volt", "electric", "plasma"];
+export const THEMES: readonly Theme[] = [
+	"neon",
+	"volt",
+	"electric",
+	"plasma",
+	"laser",
+];
 
 /** How an embed looks. Each field left out follows the score owner's style. */
 export type EmbedLook = Readonly<{
