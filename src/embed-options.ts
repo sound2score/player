@@ -48,6 +48,8 @@ export type EmbedControls = Readonly<{
 	mixer: ControlMode;
 	fretboard: ControlMode;
 	piano: ControlMode;
+	/** The Theory study overlay; open turns it on when the page loads. */
+	theory: ControlMode;
 }>;
 
 /** A loop from the first bar through the last, both counted from 1. */
@@ -70,11 +72,11 @@ export type EmbedStart = Readonly<{
 export type VideoPlacement = "beside" | "above";
 
 /**
- * How the page first splits between the video and the score: the video as
- * tall as its picture, short enough for the score's first line to show under
- * it, or folded to its grip.
+ * How the page first splits between the video and the score: short enough for
+ * the score's first line to show under the video (the default), the video as
+ * tall as its picture, or folded to its grip.
  */
-export type InitialLayout = "video" | "firstLine" | "score";
+export type InitialLayout = "firstLine" | "video" | "score";
 
 export type EmbedLayout = Readonly<{
 	title: boolean;
@@ -102,8 +104,9 @@ export const DEFAULT_EMBED_OPTIONS: EmbedOptions = {
 		mixer: "on",
 		fretboard: "on",
 		piano: "on",
+		theory: "off",
 	},
 	start: { speed: 100, semitones: 0, metronome: false, bars: null, bar: null },
-	layout: { title: true, video: "beside", initial: "video" },
+	layout: { title: true, video: "beside", initial: "firstLine" },
 	look: {},
 };

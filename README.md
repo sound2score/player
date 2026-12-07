@@ -43,7 +43,11 @@ player.events.on("change", (state) => {
 
 When ready to embed your own score, replace `"demo"` with your score ID (the
 last segment of `sound2score.com/s/<scoreId>`) and add your site to Embeds
-settings on sound2score.
+settings on sound2score. Stacked video automatically sizes by default so the
+first line of music and its playhead stay visible across container heights; pass
+`options.layout.initial` (`"firstLine"`, `"video"`, or `"score"`) to override.
+The Theory study overlay stays off unless you pass `options.controls.theory`:
+`"on"` offers its switch in Settings, and `"open"` also turns it on at load.
 
 Already have an iframe pasted from sound2score? Take control of it:
 

@@ -1,7 +1,7 @@
 ---
 name: sound2score-player
 description: One-stop guide to embedding sound2score sheet music and synced video on any website with @sound2score/player. Use when prototyping with the built-in demo score, uploading a score and syncing a video in sound2score, configuring allowed embed sites, creating or attaching a Player, passing student userId, handling framework cleanup or SSR URLs, configuring EmbedOptions, sending playback commands, or reacting to ready, change, and unavailable events.
-version: 0.6.1
+version: 0.7.0
 ---
 
 # sound2score Player
@@ -109,7 +109,7 @@ export function mountScore(
 		options: {
 			start: { speed: 80, bars: { from: 9, to: 16 } },
 			controls: { transpose: "off", mixer: "open" },
-			layout: { title: false, video: "beside", initial: "video" },
+			layout: { title: false, video: "beside", initial: "firstLine" },
 			look: { theme: "volt", accent: "#ff00aa" },
 		},
 	});
@@ -193,6 +193,9 @@ the score owner's Embeds style.
     (default `"on"`).
   - `mixer`, `fretboard`, `piano`: `ControlMode` (`"off" | "on" | "open"`,
     default `"on"`). `"open"` also opens that panel when the embed loads.
+  - `theory`: `ControlMode` (default `"off"`). `"on"` offers the Theory study
+    overlay's switch in Settings; `"open"` also turns the overlay on when the
+    embed loads.
 - **`start`** (`EmbedStart`):
   - `speed`: percent of written tempo, `25` to `200` (default `100`).
   - `semitones`: transposition from `-12` to `12` (default `0`).
@@ -206,8 +209,12 @@ the score owner's Embeds style.
   - `video`: `VideoPlacement` (`"beside" | "above"`, default `"beside"`).
     `"beside"` places video beside the score when it fits, else above; `"above"`
     always stacks it above.
-  - `initial`: `InitialLayout` (`"video" | "firstLine" | "score"`, default
-    `"video"`). Sets how the page first splits between video and score.
+  - `initial`: `InitialLayout` (`"firstLine" | "video" | "score"`, default
+    `"firstLine"`). By default, stacked video automatically sizes so the
+    score's first line and playhead stay visible (closing open instrument cards
+    and folding collapsible video in tight containers, while keeping YouTube at
+    its 120 px minimum). Set `"video"` to open at full picture height up to 60%,
+    or `"score"` to start with the video folded to its grip.
 - **`look`** (`Partial<EmbedLook>`):
   - `appearance`: `"auto" | "light" | "dark"`.
   - `theme`: `"neon" | "volt" | "electric" | "plasma" | "laser"`.

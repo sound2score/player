@@ -29,6 +29,7 @@ const MODES: Readonly<Record<keyof EmbedControls, readonly ControlMode[]>> = {
 	mixer: ["off", "on", "open"],
 	fretboard: ["off", "on", "open"],
 	piano: ["off", "on", "open"],
+	theory: ["off", "on", "open"],
 };
 const PLACEMENTS: readonly VideoPlacement[] = ["beside", "above"];
 /** Each initial layout by its URL value. */
@@ -37,6 +38,11 @@ const INITIALS = {
 	line: "firstLine",
 	score: "score",
 } as const satisfies Record<string, InitialLayout>;
+const INITIAL_PARAMS: Readonly<Record<InitialLayout, keyof typeof INITIALS>> = {
+	firstLine: "line",
+	video: "video",
+	score: "score",
+};
 const INITIAL_VALUES = Object.keys(INITIALS) as (keyof typeof INITIALS)[];
 const CREDITS: readonly EmbedLook["credit"][] = ["header", "corner", "hidden"];
 
@@ -77,7 +83,7 @@ export class EmbedOptionsCodec {
 			params.set("video", layout.video);
 		}
 		if (layout.initial !== defaults.layout.initial) {
-			params.set("initial", layout.initial === "firstLine" ? "line" : "score");
+			params.set("initial", INITIAL_PARAMS[layout.initial]);
 		}
 		if (look.appearance) {
 			params.set("appearance", look.appearance);

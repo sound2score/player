@@ -26,7 +26,7 @@ describe("EmbedOptionsCodec", () => {
 				bars: { from: 9, to: 16 },
 				bar: null,
 			},
-			layout: { title: false, video: "above", initial: "firstLine" },
+			layout: { title: false, video: "above", initial: "video" },
 			look: {
 				appearance: "light",
 				theme: "volt",
@@ -39,9 +39,25 @@ describe("EmbedOptionsCodec", () => {
 		const query = codec.encode(options).toString();
 
 		expect(query).toBe(
-			"tempo=off&mixer=open&piano=off&speed=70&semitones=-2&click=1&bars=9-16&title=0&video=above&initial=line&appearance=light&theme=volt&accent=ff00aa&bg=transparent&credit=corner",
+			"tempo=off&mixer=open&piano=off&speed=70&semitones=-2&click=1&bars=9-16&title=0&video=above&initial=video&appearance=light&theme=volt&accent=ff00aa&bg=transparent&credit=corner",
 		);
 		expect(decode(query)).toEqual(options);
+	});
+
+	it("keeps Theory off unless the URL turns it on or open", () => {
+		expect(DEFAULT_EMBED_OPTIONS.controls.theory).toBe("off");
+		expect(decode("").controls.theory).toBe("off");
+		expect(decode("theory=on").controls.theory).toBe("on");
+		expect(decode("theory=open").controls.theory).toBe("open");
+		expect(decode("theory=loud").controls.theory).toBe("off");
+		expect(
+			codec
+				.encode({
+					...DEFAULT_EMBED_OPTIONS,
+					controls: { ...DEFAULT_EMBED_OPTIONS.controls, theory: "open" },
+				})
+				.toString(),
+		).toBe("theory=open");
 	});
 
 	it("starts at a bar only without a loop", () => {
@@ -52,12 +68,22 @@ describe("EmbedOptionsCodec", () => {
 		});
 	});
 
-	it("reads each initial layout, and an older snippet's collapse as the score", () => {
+	it("defaults to firstLine and reads each initial layout and legacy collapse", () => {
+		expect(DEFAULT_EMBED_OPTIONS.layout.initial).toBe("firstLine");
 		expect(decode("initial=video").layout.initial).toBe("video");
 		expect(decode("initial=line").layout.initial).toBe("firstLine");
 		expect(decode("initial=score").layout.initial).toBe("score");
 		expect(decode("collapse=1").layout.initial).toBe("score");
 		expect(decode("collapse=1&initial=line").layout.initial).toBe("firstLine");
+		expect(decode("collapse=1&initial=video").layout.initial).toBe("video");
+		expect(
+			codec
+				.encode({
+					...DEFAULT_EMBED_OPTIONS,
+					layout: { ...DEFAULT_EMBED_OPTIONS.layout, initial: "video" },
+				})
+				.toString(),
+		).toBe("initial=video");
 		expect(
 			codec
 				.encode({

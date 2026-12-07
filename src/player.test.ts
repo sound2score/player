@@ -77,6 +77,25 @@ describe("Player", () => {
 		expect(kinds(frame)).toEqual(["hello"]);
 	});
 
+	it("raises unavailable once for a refusal the embed repeats, and again for a new one", () => {
+		const heard: string[] = [];
+		player.events.on("unavailable", ({ reason }) => heard.push(reason));
+		const refuse = (reason: "site" | "capped", resetsAt: number | null) =>
+			frame.receive({
+				tag: PROTOCOL_TAG,
+				version: 1,
+				event: { kind: "unavailable", unavailable: { reason, resetsAt } },
+			});
+
+		refuse("site", null);
+		refuse("site", null);
+		refuse("capped", 1_800_000_000_000);
+		frame.load();
+		refuse("capped", 1_800_000_000_000);
+
+		expect(heard).toEqual(["site", "capped", "capped"]);
+	});
+
 	it("says hello again when the embed loads again, and waits for ready", () => {
 		ready(frame);
 

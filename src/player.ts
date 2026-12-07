@@ -271,10 +271,22 @@ export class Player implements Eventful<PlayerEvents>, Resource {
 			case "unavailable":
 				this.ready = false;
 				this.waiting = [];
+				// An embed that can't play says why on load and again for each hello.
+				if (this.isSameRefusal(event.unavailable)) {
+					return;
+				}
 				this.unavailable = event.unavailable;
 				this.dispatcher.dispatch("unavailable", event.unavailable);
 				return;
 		}
+	}
+
+	private isSameRefusal(unavailable: Unavailable): boolean {
+		return (
+			this.unavailable?.reason === unavailable.reason &&
+			this.unavailable.resetsAt === unavailable.resetsAt &&
+			this.unavailable.upgradeTo === unavailable.upgradeTo
+		);
 	}
 
 	private rejectUpgrade(unavailable: Unavailable, message: string): void {
