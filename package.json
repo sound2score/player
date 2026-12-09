@@ -1,6 +1,6 @@
 {
 	"name": "@sound2score/player",
-	"version": "0.8.0",
+	"version": "0.9.0",
 	"description": "Embed sound2score scores on your site and control playback from your page.",
 	"license": "MIT",
 	"type": "module",
