@@ -103,6 +103,7 @@ describe("EmbedOptionsCodec", () => {
 		expect(options.start).toEqual(DEFAULT_EMBED_OPTIONS.start);
 		expect(options.layout).toEqual(DEFAULT_EMBED_OPTIONS.layout);
 		expect(options.look).toEqual({});
+		expect(decode("theme=laser").look).toEqual({});
 	});
 
 	it("reads a hex color in either case", () => {

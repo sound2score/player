@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0 (2026-12-10)
+
+### Changed
+
+- **Removed the green Laser theme.** Neon, Volt, Electric and Plasma remain across account preferences, embeds, `@sound2score/player` and music video presets so green stays reserved for success states. Accounts, embeds and saved video projects that used Laser move back to Neon automatically.
+
+  ![Before: the Preferences color picker showing five dots including green Laser](../../changelog/media/remove-laser-theme-before.png)
+
+  ![After: the Preferences color picker showing Neon, Volt, Electric and Plasma](../../changelog/media/remove-laser-theme-after.png)
+
 ## 0.7.0 (2026-12-07)
 
 ### Added
